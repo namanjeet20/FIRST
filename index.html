@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>6 Days With You ❤️</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(135deg,#ffd6e7,#fff6fb);
+text-align:center;
+overflow-x:hidden;
+}
+
+h1{
+color:#d6336c;
+}
+
+.page{
+display:none;
+padding:40px;
+}
+
+.active{
+display:block;
+}
+
+button{
+padding:12px 20px;
+margin:8px;
+border:none;
+border-radius:20px;
+background:#ff4f8b;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.gallery img{
+width:150px;
+border-radius:15px;
+margin:10px;
+}
+
+.doodle{
+position:absolute;
+font-size:24px;
+animation:float 8s infinite linear;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-40px);}
+100%{transform:translateY(0);}
+}
+
+.floating-heart{
+position:fixed;
+bottom:-10px;
+font-size:22px;
+animation:rise 6s linear infinite;
+}
+
+@keyframes rise{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+#output{
+font-size:20px;
+margin-top:20px;
+color:#c2185b;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>❤️ A Little Surprise For You ❤️</h1>
+
+<p>Even if I am away and there is no network…  
+my love will still reach you every day.</p>
+
+<button onclick="openPage('monday')">Monday</button>
+<button onclick="openPage('tuesday')">Tuesday</button>
+<button onclick="openPage('wednesday')">Wednesday</button>
+<button onclick="openPage('thursday')">Thursday</button>
+<button onclick="openPage('friday')">Friday</button>
+<button onclick="openPage('saturday')">Saturday</button>
+
+<!-- MONDAY -->
+
+<div id="monday" class="page">
+
+<h2>Monday – The First Day Without You</h2>
+
+<p>
+Good morning my love ❤️  
+Today is the first day of my tour and already something feels missing… you.
+
+Even though I’m far away, distance can never reduce what I feel for you.
+
+Imagine me standing beside you, holding your hand and telling you how lucky I am to have you.
+
+Smile a little extra today for me.
+
+I miss you already… but I love you even more.
+</p>
+
+<div class="gallery">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+</div>
+
+</div>
+
+<!-- TUESDAY -->
+
+<div id="tuesday" class="page">
+
+<h2>Tuesday – Our Memories</h2>
+
+<p>
+Hey beautiful ❤️
+
+Think about all the little moments we’ve shared together.
+
+The laughs, the random talks, the silly things we say.
+
+Those memories are treasures I carry everywhere.
+
+Every moment with you has been my favourite moment.
+</p>
+
+<div class="gallery">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+</div>
+
+</div>
+
+<!-- WEDNESDAY -->
+
+<div id="wednesday" class="page">
+
+<h2>Wednesday – A Little Motivation</h2>
+
+<p>
+Hello my strong girl ❤️
+
+You are one of the strongest and most amazing people I know.
+
+Even though I’m not there physically right now,
+I’m always silently cheering for you.
+
+You’re not alone today.
+
+My heart is always right next to yours.
+</p>
+
+</div>
+
+<!-- THURSDAY -->
+
+<div id="thursday" class="page">
+
+<h2>Thursday – Smile Day</h2>
+
+<p>
+Hey you 😜
+
+Are you smiling right now?
+
+If not, this is an official order:
+Smile immediately.
+
+Because somewhere far away there is a guy who absolutely loves your smile.
+</p>
+
+</div>
+
+<!-- FRIDAY -->
+
+<div id="friday" class="page">
+
+<h2>Friday – My Love Letter</h2>
+
+<p>
+My love ❤️
+
+You mean more to me than words can explain.
+
+You are the calm in my chaos,
+the happiness in my ordinary days.
+
+You are loved.
+You are appreciated.
+You are incredibly important to me.
+</p>
+
+</div>
+
+<!-- SATURDAY -->
+
+<div id="saturday" class="page">
+
+<h2>Saturday – Counting Moments Until I See You</h2>
+
+<p>
+Hey my favourite person ❤️
+
+Every day that passed brought us closer to seeing each other again.
+
+Thank you for being patient and understanding.
+
+I can't wait to see you again.
+</p>
+
+<button onclick="openFinal()">Open Final Surprise 💌</button>
+
+</div>
+
+<!-- FINAL SECRET PAGE -->
+
+<div id="finalPage" class="page">
+
+<h1>❤️ One Last Surprise ❤️</h1>
+
+<p>
+Even though we were far away this week,
+my heart never left you.
+
+Every day without you only reminded me
+how special you are to me.
+
+I can't wait to hug you again.
+</p>
+
+</div>
+
+<!-- INTERACTIVE BUTTONS -->
+
+<h2>Send Me Some Love</h2>
+
+<button onclick="sendHug()">🤗 Send Hug</button>
+<button onclick="sendKiss()">😘 Send Kiss</button>
+<button onclick="loveMeter()">💓 Love Meter</button>
+<button onclick="missMe()">🥺 Do you miss me?</button>
+<button onclick="heartRain()">💞 Heart Rain</button>
+
+<div id="output"></div>
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="playMusic()">🎵 Play Our Song</button>
+
+<script>
+
+function openPage(day){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(day).classList.add('active');
+}
+
+function openFinal(){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('finalPage').classList.add('active');
+}
+
+function sendHug(){
+output.innerHTML="You just received a warm hug 🤗";
+}
+
+function sendKiss(){
+output.innerHTML="A kiss is flying your way 💋";
+}
+
+function loveMeter(){
+let love=Math.floor(Math.random()*20)+80;
+output.innerHTML="Our Love Meter: "+love+"% ❤️";
+}
+
+function missMe(){
+output.innerHTML="I miss you more 😜";
+}
+
+function heartRain(){
+
+for(let i=0;i<20;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+
+heart.style.position="fixed";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top="-20px";
+
+heart.style.fontSize="20px";
+
+heart.style.animation="rise 5s linear";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),5000);
+
+}
+
+}
+
+function playMusic(){
+document.getElementById("music").play();
+}
+
+/* floating hearts background */
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.className="floating-heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},800);
+
+</script>
+
+</body>
+</html>
